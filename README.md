@@ -147,7 +147,7 @@ ProcureMind AI does not independently finalize financial commitments.
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/code-encore/ProcureMind-AI
 cd inferathon
 ```
 
@@ -159,7 +159,7 @@ python -m pip install -r requirements.txt
 
 ### 3. Configure SIE API Key
 
-Create a `.env` file in the project root:
+Create a `.env.example` file in the project root:
 
 ```env
 SIE_API_KEY=your_sie_api_key
@@ -210,12 +210,6 @@ inferathon/
 ├── data/
 │   ├── quotations/
 │   └── purchase_orders/
-|
-├── tests/
-├── .env
-├── .gitignore
-├── requirements.txt
-└── README.md
 ```
 
 ## Current Limitations
