@@ -1,10 +1,10 @@
-# ProcureMind AI
+# BuySaathi AI
 
 ### Intelligent Procurement Decision Agent for Indian MSMEs
 
 **Smarter Procurement. Safer Decisions.**
 
-ProcureMind AI is an AI-assisted procurement decision prototype that helps Indian MSMEs process supplier quotations, compare offers, identify mismatches, and make safer purchasing decisions.
+BuySaathi AI is an AI-assisted procurement decision prototype that helps Indian MSMEs process supplier quotations, compare offers, identify mismatches, and make safer purchasing decisions.
 
 It converts supplier quotations into structured information, uses **Superlinked Inference Engine (SIE)** embeddings for semantic material matching, evaluates supplier offers against configurable procurement rules, and recommends eligible suppliers for human review.
 
@@ -15,7 +15,7 @@ It converts supplier quotations into structured information, uses **Superlinked 
 ## Dashboard Preview
 
 ### Main dashboard
-![ProcureMind AI dashboard](screenshots/01-dashboard.png)
+![BuySaathi AI dashboard](screenshots/01-dashboard.png)
 
 ### Supplier comparison
 ![Supplier comparison](screenshots/02-supplier-comparison.png)
@@ -52,7 +52,7 @@ Common challenges include:
 
 ## Our Solution
 
-ProcureMind AI provides a structured procurement workflow:
+BuySaathi AI provides a structured procurement workflow:
 
 1. Accepts supplier quotations in PDF, image, and TXT formats.
 2. Extracts text from PDFs and images using document extraction and OCR.
@@ -153,7 +153,7 @@ These are template-based drafts. The dashboard does not send messages and does n
 
 ## SIE Integration
 
-ProcureMind AI integrates the **Superlinked Inference Engine (SIE)** using `sie-sdk`.
+BuySaathi AI integrates the **Superlinked Inference Engine (SIE)** using `sie-sdk`.
 
 The current material-matching workflow:
 
@@ -208,7 +208,7 @@ The cases demonstrate both successful processing and situations where the system
 
 ## Human-in-the-Loop Safety
 
-ProcureMind AI is a decision-support prototype, not an autonomous purchasing system.
+BuySaathi AI is a decision-support prototype, not an autonomous purchasing system.
 
 - Incomplete quotations are flagged for verification.
 - Suppliers violating configured business rules are held.
@@ -248,8 +248,8 @@ ProcureMind AI is a decision-support prototype, not an autonomous purchasing sys
 ### 1. Clone the repository
 
 ```powershell
-git clone https://github.com/code-encore/ProcureMind-AI.git
-cd ProcureMind-AI
+git clone https://github.com/code-encore/BuySaathi-AI.git
+cd BuySaathi-AI
 ```
 
 ### 2. Create and activate a virtual environment
@@ -332,7 +332,7 @@ Enter the quotation PDF path when prompted. Review the recommendation before ent
 ## Project Structure
 
 ```text
-ProcureMind-AI/
+BuySaathi-AI/
 |
 |-- app/
 |   |-- __init__.py
@@ -364,7 +364,7 @@ ProcureMind-AI/
 
 ## Current Limitations
 
-ProcureMind AI is a working hackathon prototype, not a production procurement platform.
+BuySaathi AI is a working hackathon prototype, not a production procurement platform.
 
 - Voice input is not implemented.
 - Quotation parsing currently supports English and labelled Hinglish fields; the Hindi option is for communication drafts.
@@ -395,4 +395,4 @@ ProcureMind AI is a working hackathon prototype, not a production procurement pl
 
 **Superlinked × GeekRoom Infer-a-Thon**
 
-**ProcureMind AI — Smarter Procurement. Safer Decisions.**
+**BuySaathi AI — Smarter Procurement. Safer Decisions.**

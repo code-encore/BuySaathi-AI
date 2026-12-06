@@ -18,7 +18,7 @@ from app.message_guard import inspect_outbound_message
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="ProcureMind AI",
+    page_title="BuySaathi AI",
     page_icon="🏭",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -444,7 +444,7 @@ def generate_supplier_message():
 
 with st.sidebar:
     st.markdown(
-        '<div class="pm-brand">🏭 Procure<span>Mind</span></div>'
+        '<div class="pm-brand">🏭 Buy<span>Saathi</span></div>'
         '<div class="pm-kicker">Procurement intelligence platform</div>',
         unsafe_allow_html=True,
     )
@@ -470,7 +470,7 @@ with st.sidebar:
 
     st.markdown('<div class="pm-divider"></div>', unsafe_allow_html=True)
     st.caption("Infer-a-Thon 2026")
-    st.caption("ProcureMind AI · Prototype build")
+    st.caption("BuySaathi AI · Prototype build")
 
 
 # --------------------------------------------------
@@ -480,7 +480,7 @@ with st.sidebar:
 header_left, header_right = st.columns([5, 1])
 with header_left:
     st.markdown(
-        '<div class="pm-title">Procure<span>Mind</span> AI</div>'
+        '<div class="pm-title">Buy<span>Saathi</span> AI</div>'
         '<div class="pm-subtitle">Intelligent Procurement Decision Agent for Indian MSMEs</div>',
         unsafe_allow_html=True,
     )
@@ -876,7 +876,7 @@ if guard_result:
 st.markdown('<div class="pm-divider"></div>', unsafe_allow_html=True)
 st.markdown(
     '<div style="text-align:center; color:#7186a5; font-size:0.78rem;">'
-    'ProcureMind AI · Infer-a-Thon 2026 · AI-assisted procurement with '
+    'BuySaathi AI · Infer-a-Thon 2026 · AI-assisted procurement with '
     'human-controlled decisions</div>',
     unsafe_allow_html=True,
 )
