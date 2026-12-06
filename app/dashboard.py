@@ -354,6 +354,90 @@ def create_purchase_order(selected_supplier):
     return purchase_order
 
 
+def generate_supplier_message():
+    language = st.session_state.get("comm_language", "Respectful Hinglish")
+    scenario = st.session_state.get("comm_scenario", "Request a quotation")
+    supplier = st.session_state.get("comm_supplier", "").strip()
+    material = st.session_state.get("comm_material", "").strip()
+
+    item = material or "the required material"
+
+    # Natural greeting according to selected language
+    if language == "Respectful Hinglish":
+        greeting = f"Namaste {supplier} ji," if supplier else "Namaste,"
+    elif language == "हिंदी":
+        greeting = f"नमस्कार {supplier} जी," if supplier else "नमस्कार,"
+    else:
+        greeting = f"Hello {supplier}," if supplier else "Hello,"
+
+    templates = {
+        "Respectful Hinglish": {
+            "Request a quotation":
+                f"Humein {item} ke liye aapka latest quotation chahiye. "
+                "Kripya rate per kg, available quantity, delivery time "
+                "aur transportation charges share kar dijiye. Dhanyavaad.",
+
+            "Confirm delivery timeline":
+                f"Kripya {item} ki expected delivery date aur dispatch schedule "
+                "confirm kar dijiye. Dhanyavaad.",
+
+            "Ask for a corrected quotation":
+                f"Aapke quotation mein kuch details verify karni hain. "
+                f"Kripya {item} ke grade, thickness, quantity, rate aur "
+                "transportation charges check karke revised quotation bhej dijiye. "
+                "Dhanyavaad.",
+
+            "Ask for missing technical details":
+                f"Kripya {item} ka exact grade, thickness, technical specification "
+                "aur available quantity confirm kar dijiye, taaki hum quotation "
+                "sahi tarah evaluate kar saken. Dhanyavaad."
+        },
+
+        "हिंदी": {
+            "Request a quotation":
+                f"हमें {item} के लिए आपका नवीनतम कोटेशन चाहिए। कृपया प्रति किलो कीमत, "
+                "उपलब्ध मात्रा, डिलीवरी समय और परिवहन शुल्क साझा करें। धन्यवाद।",
+
+            "Confirm delivery timeline":
+                f"कृपया {item} की अनुमानित डिलीवरी तारीख और डिस्पैच शेड्यूल "
+                "की पुष्टि करें। धन्यवाद।",
+
+            "Ask for a corrected quotation":
+                f"आपके कोटेशन की कुछ जानकारियों की जाँच करनी है। कृपया {item} के "
+                "ग्रेड, मोटाई, मात्रा, कीमत और परिवहन शुल्क की जाँच करके "
+                "संशोधित कोटेशन भेजें। धन्यवाद।",
+
+            "Ask for missing technical details":
+                f"कृपया {item} का सही ग्रेड, मोटाई, तकनीकी विवरण और उपलब्ध मात्रा "
+                "साझा करें, ताकि हम कोटेशन की सही जाँच कर सकें। धन्यवाद।"
+        },
+
+        "Professional English": {
+            "Request a quotation":
+                f"Please share your latest quotation for {item}, including "
+                "the rate per kg, available quantity, delivery timeline "
+                "and transportation charges. Thank you.",
+
+            "Confirm delivery timeline":
+                f"Please confirm the estimated delivery date and dispatch "
+                f"schedule for {item}. Thank you.",
+
+            "Ask for a corrected quotation":
+                f"Could you please verify the grade, thickness, quantity, "
+                f"price and transportation charges for {item}, and share "
+                "a revised quotation? Thank you.",
+
+            "Ask for missing technical details":
+                f"Please confirm the exact grade, thickness, technical "
+                f"specification and available quantity for {item}, so that "
+                "we can evaluate the quotation accurately. Thank you."
+        }
+    }
+
+    body = templates[language][scenario]
+    st.session_state["supplier_message_draft_display"] = f"{greeting}\n\n{body}"
+
+
 # --------------------------------------------------
 # SIDEBAR
 # --------------------------------------------------
@@ -683,6 +767,73 @@ if po:
             use_container_width=True,
         )
 
+
+
+# --------------------------------------------------
+# SUPPLIER COMMUNICATION ASSISTANT
+# --------------------------------------------------
+
+st.markdown('<div class="pm-divider"></div>', unsafe_allow_html=True)
+
+st.markdown("## Supplier Communication Assistant")
+
+st.markdown(
+    '<div class="pm-muted">Create respectful, editable supplier messages '
+    'in your preferred language. Messages are never sent automatically.</div>',
+    unsafe_allow_html=True,
+)
+
+comm_col1, comm_col2 = st.columns(2)
+
+with comm_col1:
+    st.selectbox(
+        "Communication preference",
+        ["Respectful Hinglish", "हिंदी", "Professional English"],
+        key="comm_language",
+    )
+
+    st.selectbox(
+        "What do you want to communicate?",
+        [
+            "Request a quotation",
+            "Confirm delivery timeline",
+            "Ask for a corrected quotation",
+            "Ask for missing technical details",
+        ],
+        key="comm_scenario",
+    )
+
+with comm_col2:
+    st.text_input(
+        "Supplier name (optional)",
+        placeholder="e.g. Sharma Steel Traders",
+        key="comm_supplier",
+    )
+
+    st.text_input(
+        "Material / item",
+        placeholder="e.g. MS Plate, IS 2062 E250, 10 mm",
+        key="comm_material",
+    )
+
+st.button(
+    "✍️ Create supplier message draft",
+    type="primary",
+    use_container_width=True,
+    on_click=generate_supplier_message,
+)
+
+if st.session_state.get("supplier_message_draft_display"):
+    st.text_area(
+        "Editable message draft — review before using",
+        height=150,
+        key="supplier_message_draft_display",
+    )
+
+    st.caption(
+        "Please verify supplier names, specifications and commercial terms. "
+        "No message is sent automatically."
+    )
 
 # --------------------------------------------------
 # OUTBOUND MESSAGE GUARD
