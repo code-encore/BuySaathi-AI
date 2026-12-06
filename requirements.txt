@@ -3,3 +3,4 @@ python-dotenv
 PyMuPDF
 Pillow
 pytesseract
+streamlit
