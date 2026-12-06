@@ -1,281 +1,313 @@
-
-Workflow: ProcureMind AI automates supplier quotation processing and procurement decisions for Indian MSMEs.
-
-Input: Supplier quotations in PDF, image, and text formats, supporting English and Hinglish.
-
-Action: Extracts quotation details, uses Superlinked SIE embeddings for semantic material matching, evaluates suppliers against business rules, and recommends eligible suppliers with human approval.
-
-Proof: Five demo scenarios covering PDF extraction, image OCR, Hinglish processing, ambiguous-data abstention, and delivery-rule violations.
-
 # ProcureMind AI
 
 ### Intelligent Procurement Decision Agent for Indian MSMEs
 
-ProcureMind AI is an AI-assisted procurement decision system that helps Indian MSMEs process supplier quotations, compare offers, identify mismatches, and make safer purchasing decisions.
+**Smarter Procurement. Safer Decisions.**
 
-It converts unstructured supplier quotations into structured records, uses semantic material matching, applies configurable procurement rules, and recommends eligible suppliers.
+ProcureMind AI is an AI-assisted procurement decision prototype that helps Indian MSMEs process supplier quotations, compare offers, identify mismatches, and make safer purchasing decisions.
 
-**Financial commitments remain under human control.**
+It converts supplier quotations into structured information, uses **Superlinked Inference Engine (SIE)** embeddings for semantic material matching, evaluates supplier offers against configurable procurement rules, and recommends eligible suppliers for human review.
 
-## Problem Statement
+> **Human control is built into the workflow:** the system does not automatically send purchase orders or supplier messages.
 
-Indian MSMEs often receive supplier quotations in different formats and languages.
+---
 
-These quotations may contain:
+## Dashboard Preview
+
+### Main dashboard
+![ProcureMind AI dashboard](screenshots/01-dashboard.png)
+
+### Supplier comparison
+![Supplier comparison](screenshots/02-supplier-comparison.png)
+
+### Human approval
+![Human approval](screenshots/03-human-approval.png)
+
+### Generated purchase order
+![Generated purchase order](screenshots/04-purchase-order.png)
+
+### Outbound message safety check
+![Outbound message safety check](screenshots/05-message-guard.png)
+
+### Superlinked SIE connection
+![SIE connection](screenshots/06-sie-connection.png)
+
+### Multilingual supplier communication assistant
+![Supplier communication assistant](screenshots/07-communication-assistant.png)
+
+---
+
+## The Problem
+
+Indian MSMEs can receive supplier quotations through different document formats and informal text conversations. Comparing them manually can be time-consuming and may lead to missed details or purchasing mistakes.
+
+Common challenges include:
+
 - Inconsistent material names and descriptions.
-- Missing quotation details.
+- Missing grade, thickness, quantity, or pricing information.
 - Different prices and delivery timelines.
-- OCR extraction errors.
+- OCR extraction errors in quotation images.
 - Language variations and informal text.
-
-Manually comparing multiple supplier quotations can be time-consuming and may result in incorrect purchasing decisions.
+- Commercial decisions that need human review.
 
 ## Our Solution
 
-ProcureMind AI provides an intelligent procurement workflow that:
+ProcureMind AI provides a structured procurement workflow:
 
-1. Accepts supplier quotations in PDF, image, and text formats.
-2. Extracts quotation information using document parsing and OCR.
-3. Supports English and labelled Hinglish quotation fields.
-4. Uses Superlinked Inference Engine (SIE) embeddings for semantic material matching.
-5. Validates material grade, thickness, quantity, budget, and delivery deadline.
+1. Accepts supplier quotations in PDF, image, and TXT formats.
+2. Extracts text from PDFs and images using document extraction and OCR.
+3. Parses English and labelled Hinglish quotation fields.
+4. Uses SIE embeddings to support semantic material matching.
+5. Checks material, grade, thickness, quantity, total cost, and delivery deadline.
 6. Compares suppliers against configured business rules.
-7. Recommends an eligible supplier.
-8. Abstains when required quotation information is missing.
-9. Requires human approval before generating a purchase order.
-10. Checks outbound messages for configured business commitment phrases.
+7. Recommends an eligible supplier when the configured checks pass.
+8. Abstains and requests human verification when required information is missing or a supplier fails a rule.
+9. Requires explicit human approval before generating a local purchase order.
+10. Provides editable supplier communication drafts and a rule-based outbound message check.
 
 ## Key Features
 
-- Multi-format quotation processing.
-- Semantic material matching using SIE.
-- English and Hinglish labelled-text parsing.
-- Supplier comparison and business-rule validation.
-- Human-in-the-loop purchase order generation.
-- Outbound message commitment checks.
-- Interactive Streamlit dashboard.
-- Structured JSON purchase order output.
+### 1. Multi-format quotation processing
+- PDF quotation text extraction.
+- Image quotation OCR.
+- TXT quotation input.
 
-## Technology Stack
+### 2. SIE-powered semantic material matching
+- Uses the Superlinked Inference Engine (SIE) SDK.
+- Generates embeddings using Snowflake Arctic Embed L v2.0.
+- Normalizes common material descriptions and abbreviations.
+- Applies material-form compatibility checks and a configurable similarity threshold.
 
-| Technology | Purpose |
-|---|---|
-| Python | Core application logic |
-| Superlinked Inference Engine | Semantic embedding generation |
-| Snowflake Arctic Embed L v2.0 | Text embedding model |
-| Streamlit | Interactive dashboard |
-| PyMuPDF | PDF text extraction |
-| Tesseract OCR | Image text extraction |
-| Pillow | Image processing |
-| python-dotenv | Environment variable management |
-| JSON | Structured records and purchase orders |
+### 3. Supplier comparison and business-rule validation
+- Compares supplier quotations.
+- Checks material, grade, thickness, quantity, total cost including transport, and delivery time.
+- Marks suppliers that fail configured requirements as `HOLD`.
 
-## System Architecture
+### 4. Human-in-the-loop purchase order generation
+- Shows the recommendation for review.
+- Requires a user confirmation before generating a purchase order.
+- Saves the generated purchase order as a local JSON file.
+- Does not dispatch or send the purchase order to a supplier.
+
+### 5. Supplier Communication Assistant
+Creates editable supplier message drafts in three styles:
+
+- Respectful Hinglish.
+- Hindi.
+- Professional English.
+
+Supported communication scenarios:
+
+- Request a quotation.
+- Confirm delivery timeline.
+- Ask for a corrected quotation.
+- Ask for missing technical details.
+
+These are template-based drafts. The dashboard does not send messages and does not provide a live WhatsApp integration.
+
+### 6. Outbound Message Safety Check
+- Checks message drafts for configured risky commercial commitment phrases.
+- Can flag phrases related to price, payment, delivery guarantees, and order confirmation.
+- Uses configured patterns; it is not a complete semantic safety system and does not send messages.
+
+---
+
+## How It Works
 
 ```text
-        Supplier Quotation
-                 |
-                 v
-       PDF / Image / Text
-                 |
-                 v
-         Text Extraction
-                 |
-                 v
+       Supplier Quotation
+                |
+                v
+       PDF / Image / TXT
+                |
+                v
+        Text Extraction
+                |
+                v
        Quotation Parsing
-                 |
-                 v
+                |
+                v
       Structured Validation
-                 |
-                 v
-       SIE Semantic Matching
-                 |
-                 v
+                |
+                v
+      SIE Semantic Matching
+                |
+                v
        Supplier Comparison
-                 |
-                 v
-      Business Rule Validation
-                 |
-                 v
-      Eligible Supplier Selection
-                 |
-                 v
+                |
+                v
+      Business Rule Checks
+                |
+                v
+       Eligible Supplier
+                |
+                v
+         Human Review
+                |
+                v
         Human Approval
-                 |
-                 v
-      Purchase Order Generation
-                 |
-                 v
-         Local JSON Output
+                |
+                v
+     Local JSON Purchase Order
 ```
 
 ## SIE Integration
 
-ProcureMind AI integrates the Superlinked Inference Engine (SIE) using the `sie-sdk`.
+ProcureMind AI integrates the **Superlinked Inference Engine (SIE)** using `sie-sdk`.
 
-The application uses the Snowflake Arctic Embed L v2.0 embedding model to convert material descriptions into dense vectors.
-
-The material matching workflow:
+The current material-matching workflow:
 
 1. Normalizes material descriptions and common abbreviations.
-2. Checks material form compatibility, such as plate and sheet.
-3. Generates embeddings using SIE.
+2. Checks material-form compatibility, such as plate versus sheet.
+3. Generates text embeddings through SIE using `Snowflake/snowflake-arctic-embed-l-v2.0`.
 4. Calculates cosine similarity between the input material and catalogue candidates.
 5. Applies a configurable similarity threshold.
-6. Abstains when the material form is unclear or similarity is insufficient.
+6. Abstains or requests verification when the match is insufficient or ambiguous.
 
-Example:
+Example material mappings:
 
-| Input Description | Catalogue Match |
+| Input description | Catalogue match |
 |---|---|
 | MS Plate | Mild Steel Plate |
 | MS Sheet | Mild Steel Sheet |
 | SS Plate | Stainless Steel Plate |
 | Steel Item | Human verification required |
 
-Similarity scores are used as matching signals, not calibrated confidence probabilities.
+**Important:** Similarity scores are matching signals. They are not calibrated confidence probabilities and should not be interpreted as a percentage chance that a match is correct.
 
-## Business Rule Validation
+## Demonstration Procurement Rules
 
-The current demonstration uses the following procurement requirements:
+The current demonstration uses this example procurement requirement:
 
-| Requirement | Value |
-|---|---|
+| Requirement | Configured value |
+|---|---:|
 | Material | MS Plate |
 | Grade | IS 2062 E250 |
 | Thickness | 10 mm |
 | Quantity | 500 kg |
-| Maximum delivery | 5 days |
+| Maximum delivery time | 5 days |
 | Maximum budget | ₹34,000 |
 
-The system checks:
-- Material compatibility.
-- Material grade.
-- Thickness.
-- Quantity.
-- Total quotation cost, including transportation.
-- Delivery deadline.
+The evaluator checks material compatibility, grade, thickness, quantity, total quotation cost including transportation, and delivery deadline. A supplier that violates a configured requirement is marked `HOLD`.
 
-A supplier violating a configured requirement is marked `HOLD`.
+These values are demonstration settings, not universal procurement rules.
 
-## Five Demo Scenarios
+## Demo Scenarios
 
-| Case | Input / Scenario | Demonstrated Behaviour |
+The project includes five demonstration cases:
+
+| Case | Input / scenario | Demonstrated behaviour |
 |---|---|---|
 | 1 | English PDF quotation | Extracts quotation information |
-| 2 | Image quotation with OCR error | Detects grade mismatch and holds supplier |
-| 3 | Hinglish text quotation | Parses details and recommends Bharat Steel |
-| 4 | Incomplete quotation | Abstains and requests missing information |
-| 5 | Delivery deadline violation | Holds supplier exceeding the configured deadline |
+| 2 | Image quotation containing an OCR error | Shows how an incorrectly read grade can trigger a HOLD decision |
+| 3 | Hinglish TXT quotation | Parses labelled details and evaluates the supplier |
+| 4 | Incomplete quotation | Abstains and identifies missing information |
+| 5 | Supplier exceeding the delivery deadline | Holds the supplier against the configured delivery rule |
 
-### Example Supplier Recommendation
-
-**Bharat Steel**
-
-- Material: MS Plate
-- Grade: IS 2062 E250
-- Thickness: 10 mm
-- Quantity: 500 kg
-- Price: ₹64/kg
-- Transportation: ₹800
-- Total cost: ₹32,800
-- Delivery: 4 days
-
-Decision: `PENDING_HUMAN_APPROVAL`
-
-The purchase order is not generated automatically.
+The cases demonstrate both successful processing and situations where the system should avoid making an unsupported recommendation.
 
 ## Human-in-the-Loop Safety
 
-ProcureMind AI is designed to keep important procurement decisions under human control.
+ProcureMind AI is a decision-support prototype, not an autonomous purchasing system.
 
 - Incomplete quotations are flagged for verification.
-- Suppliers violating configured rules are held.
-- Recommendations require human review.
-- Purchase orders require explicit human approval.
-- The message guard checks configured price, payment, delivery, and order commitment phrases.
-- Generated purchase orders are saved locally and are not automatically sent to suppliers.
+- Suppliers violating configured business rules are held.
+- Recommendations are presented for human review.
+- Purchase order generation requires explicit user approval.
+- Generated purchase orders are saved locally as JSON.
+- Purchase orders are **not automatically sent** to suppliers.
+- Supplier communication drafts are editable and are **not automatically sent**.
+- The outbound message check uses configured patterns and should not be treated as a complete semantic safety guarantee.
 
-## Interactive Dashboard
+---
 
-The Streamlit dashboard provides:
+## Technology Stack
 
-- Supplier quotation upload.
-- Extracted quotation details.
-- Supplier comparison table.
-- Eligibility and HOLD reasons.
-- Supplier recommendation.
-- English and Hinglish response generation.
-- Human approval and local PO generation.
-- Outbound message safety checks.
+| Technology | Purpose |
+|---|---|
+| Python | Core application logic |
+| Superlinked Inference Engine | Embedding generation |
+| `sie-sdk` | SIE integration |
+| Snowflake Arctic Embed L v2.0 | Text embedding model |
+| Streamlit | Interactive dashboard |
+| PyMuPDF | PDF text extraction |
+| Tesseract OCR | Image text extraction |
+| Pillow | Image processing |
+| pytesseract | Python interface for Tesseract |
+| python-dotenv | Environment variable management |
+| JSON | Structured records and local purchase orders |
 
-## Project Setup
+## Run Locally
+
+### Prerequisites
+
+- Python installed.
+- A Superlinked SIE API key.
+- Tesseract OCR installed if you want to process image quotations.
 
 ### 1. Clone the repository
 
-```bash
+```powershell
 git clone https://github.com/code-encore/ProcureMind-AI.git
 cd ProcureMind-AI
 ```
 
 ### 2. Create and activate a virtual environment
 
-Windows PowerShell:
-
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 3. Install Python dependencies
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-### 4. Configure SIE API Key
+### 4. Configure the SIE API key
 
-Copy the example environment file:
+Create a local `.env` file from the example:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Open `.env` and add your actual SIE API key:
+Open `.env` and add your own key:
 
 ```env
 SIE_API_KEY=your_actual_sie_api_key
 ```
 
-Never commit `.env` or share your API key publicly.
+**Never commit `.env` or publish your API key.** The repository's `.gitignore` should keep local secrets out of Git.
 
 ### 5. Install Tesseract OCR
 
 Image quotation processing requires the Tesseract OCR application in addition to the Python package.
 
-Windows installer:
+For Windows, an installer is available from the [UB Mannheim Tesseract builds](https://github.com/UB-Mannheim/tesseract/wiki).
 
-https://github.com/UB-Mannheim/tesseract/wiki
-
-The current application uses this default executable path:
+The current application is configured to use this executable path:
 
 ```text
 C:\Program Files\Tesseract-OCR\tesseract.exe
 ```
 
-### 6. Test SIE connection
+If Tesseract is installed elsewhere, update the path in the image-reading configuration.
+
+### 6. Test the SIE connection
 
 ```powershell
 python -m app.test_sie
 ```
 
-### 7. Launch the dashboard
+### 7. Launch the Streamlit dashboard
 
 ```powershell
 python -m streamlit run app/dashboard.py
 ```
 
-Open the local Streamlit URL displayed in the terminal, usually:
+Open the local URL printed in the terminal. Streamlit commonly uses:
 
 ```text
 http://localhost:8501
@@ -293,9 +325,9 @@ python -m app.demo_runner
 python -m app.approval
 ```
 
-Enter the quotation PDF path when prompted.
+Enter the quotation PDF path when prompted. Review the recommendation before entering `APPROVE` to generate a local purchase order.
 
-Type `APPROVE` to generate a local purchase order after reviewing the recommendation.
+---
 
 ## Project Structure
 
@@ -304,8 +336,8 @@ ProcureMind-AI/
 |
 |-- app/
 |   |-- __init__.py
-|   |-- main.py
 |   |-- dashboard.py
+|   |-- main.py
 |   |-- material_matcher.py
 |   |-- quotation_parser.py
 |   |-- quotation_pipeline.py
@@ -323,7 +355,7 @@ ProcureMind-AI/
 |   |-- quotations/
 |   |-- purchase_orders/
 |
-|-- tests/
+|-- screenshots/
 |-- .env.example
 |-- .gitignore
 |-- README.md
@@ -335,31 +367,32 @@ ProcureMind-AI/
 ProcureMind AI is a working hackathon prototype, not a production procurement platform.
 
 - Voice input is not implemented.
-- Hinglish support currently focuses on labelled text fields.
-- OCR may misread characters and requires verification.
+- Quotation parsing currently supports English and labelled Hinglish fields; the Hindi option is for communication drafts.
+- OCR can misread characters and extracted details require verification.
 - Similarity scores are not calibrated confidence probabilities.
-- Material matching currently uses basic normalization and material-form filtering.
-- The message guard uses configured regular-expression patterns, not a complete semantic safety model.
-- Purchase orders are generated as local JSON files.
-- Supplier messaging and live WhatsApp integration are not implemented.
+- Material matching uses normalization, material-form filtering, embeddings, and a configurable threshold; it is not a fully trained procurement-specific model.
+- The outbound message guard uses configured regular-expression patterns, not a complete semantic safety model.
+- Supplier communication drafts are template-based and are not sent automatically.
+- Live WhatsApp or email integration is not implemented.
+- Purchase orders are generated as local JSON files and are not dispatched.
 - Human approval is demonstrated locally, not through authenticated multi-user authorization.
-- Supplier history and persistent procurement databases are not yet implemented.
+- Supplier history and a persistent procurement database are not yet implemented.
 
 ## Future Scope
 
 - WhatsApp Business integration.
 - Voice-based quotation processing.
-- Support for more Indian languages.
+- Support for additional Indian languages.
 - Supplier reliability and historical price analysis.
 - Persistent procurement database.
 - Secure multi-user approval workflow.
-- Advanced anomaly and fraud detection.
 - Improved catalogue matching and confidence evaluation.
+- More comprehensive document validation and evaluation datasets.
+
+---
 
 ## Built For
 
 **Superlinked × GeekRoom Infer-a-Thon**
 
-### ProcureMind AI
-
-**Smarter Procurement. Safer Decisions.**
+**ProcureMind AI — Smarter Procurement. Safer Decisions.**
