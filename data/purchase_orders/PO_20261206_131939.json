@@ -1,0 +1,14 @@
+{
+    "po_number": "PO_20261206_131939",
+    "supplier": "SteelMart",
+    "material": "MS Plate",
+    "grade": "IS 2062 E250",
+    "thickness_mm": 10.0,
+    "quantity_kg": 500.0,
+    "price_per_kg": 65.0,
+    "transport": 1000.0,
+    "total_cost": 33500.0,
+    "delivery_days": 3,
+    "approval_status": "HUMAN_APPROVED",
+    "dispatch_status": "NOT_SENT"
+}

@@ -1,0 +1,12 @@
+STEELMART - SUPPLIER QUOTATION
+
+Supplier: SteelMart
+Material: MS Plate
+Grade: IS 2062 E250
+Thickness: 10 mm
+Quantity: 500 kg
+Price: Rs. 65 per kg
+Delivery: 3 days
+Transportation: Rs. 1000
+
+Quotation valid for 7 days.
